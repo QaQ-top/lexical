@@ -663,6 +663,43 @@ importers:
       '@excalidraw/excalidraw':
         specifier: ^0.18.0
         version: 0.18.1(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      katex:
+        specifier: ^0.16.10
+        version: 0.16.47
+      lodash-es:
+        specifier: ^4.17.21
+        version: 4.18.1
+      onchain-utility:
+        specifier: ^0.0.19
+        version: 0.0.19(react@18.3.1)
+      prettier:
+        specifier: ^3.0.0
+        version: 3.9.6
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.3.1(react@18.3.1)
+      react-error-boundary:
+        specifier: ^3.1.4
+        version: 3.1.4(react@18.3.1)
+      vite-plugin-style-inject:
+        specifier: ^0.0.1
+        version: 0.0.1(vite@7.3.6(@types/node@17.0.45)(jiti@1.21.7)(less@4.8.0)(lightningcss@1.33.0)(terser@5.49.0))
+      y-websocket:
+        specifier: ^1.5.4
+        version: 1.5.4(yjs@13.6.31)
+      yjs:
+        specifier: '>=13.5.42'
+        version: 13.6.31
+    devDependencies:
+      '@babel/plugin-transform-flow-strip-types':
+        specifier: ^7.24.7
+        version: 7.29.7(@babel/core@7.29.7)
+      '@babel/preset-react':
+        specifier: ^7.24.7
+        version: 7.29.7(@babel/core@7.29.7)
       '@lexical/clipboard':
         specifier: workspace:*
         version: link:../lexical-clipboard
@@ -711,58 +748,6 @@ importers:
       '@lexical/yjs':
         specifier: workspace:*
         version: link:../lexical-yjs
-      katex:
-        specifier: ^0.16.10
-        version: 0.16.47
-      lexical:
-        specifier: workspace:*
-        version: link:../lexical
-      lodash-es:
-        specifier: ^4.17.21
-        version: 4.18.1
-      onchain-lexical-context:
-        specifier: workspace:*
-        version: link:../onchain-lexical-context
-      onchain-lexical-instance:
-        specifier: workspace:*
-        version: link:../lexical-instance
-      onchain-lexical-markdown:
-        specifier: workspace:*
-        version: link:../lexical-onchain-markdown
-      onchain-lexical-ui:
-        specifier: workspace:*
-        version: link:../onchain-lexical-ui
-      onchain-utility:
-        specifier: ^0.0.19
-        version: 0.0.19(react@18.3.1)
-      prettier:
-        specifier: ^3.0.0
-        version: 3.9.6
-      react:
-        specifier: ^18.2.0
-        version: 18.3.1
-      react-dom:
-        specifier: ^18.2.0
-        version: 18.3.1(react@18.3.1)
-      react-error-boundary:
-        specifier: ^3.1.4
-        version: 3.1.4(react@18.3.1)
-      vite-plugin-style-inject:
-        specifier: ^0.0.1
-        version: 0.0.1(vite@7.3.6(@types/node@17.0.45)(jiti@1.21.7)(less@4.8.0)(lightningcss@1.33.0)(terser@5.49.0))
-      y-websocket:
-        specifier: ^1.5.4
-        version: 1.5.4(yjs@13.6.31)
-      yjs:
-        specifier: '>=13.5.42'
-        version: 13.6.31
-    devDependencies:
-      '@babel/plugin-transform-flow-strip-types':
-        specifier: ^7.24.7
-        version: 7.29.7(@babel/core@7.29.7)
-      '@babel/preset-react':
-        specifier: ^7.24.7
-        version: 7.29.7(@babel/core@7.29.7)
       '@rollup/plugin-babel':
         specifier: ^6.0.4
         version: 6.1.0(@babel/core@7.29.7)(@types/babel__core@7.20.5)(rollup@4.62.2)
@@ -781,6 +766,21 @@ importers:
       dts-bundle-generator:
         specifier: ^9.5.1
         version: 9.5.1
+      lexical:
+        specifier: workspace:*
+        version: link:../lexical
+      onchain-lexical-context:
+        specifier: workspace:*
+        version: link:../onchain-lexical-context
+      onchain-lexical-instance:
+        specifier: workspace:*
+        version: link:../lexical-instance
+      onchain-lexical-markdown:
+        specifier: workspace:*
+        version: link:../lexical-onchain-markdown
+      onchain-lexical-ui:
+        specifier: workspace:*
+        version: link:../onchain-lexical-ui
       rollup-plugin-copy:
         specifier: ^3.5.0
         version: 3.5.0
