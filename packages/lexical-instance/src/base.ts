@@ -314,16 +314,37 @@ export class InstanceNode extends ElementNode {
     return super.select(_anchorOffset, _focusOffset);
   }
 
+  static transform(): (node: LexicalNode) => void {
+    return (node) => {
+      if ($isInstanceNode(node)) {
+        node.optimizationParagraph();
+      }
+    };
+  }
+
+  // Keep room for the three toolbar icons without counting nested instances.
   optimizationParagraph() {
-    const children = this.getPracticalChildren();
-    const index = children.findIndex((node) => $isInstanceNode(node));
-    const defaultParagraphs =
-      index !== -1 ? children.slice(0, index) : children;
-    const anchorPoint = defaultParagraphs[defaultParagraphs.length - 1];
-    if (defaultParagraphs.length < InstanceNode.DEFAULT_PARAGRAPHS) {
-      const count = InstanceNode.DEFAULT_PARAGRAPHS - defaultParagraphs.length;
-      for (let i = 0; i < count; i++) {
-        anchorPoint.insertAfter($createInstanceParagraphNode());
+    let remaining = InstanceNode.DEFAULT_PARAGRAPHS;
+    let child = this.getFirstChild();
+    while (child && !$isInstanceNode(child)) {
+      if (
+        !$isBarDecoratorNode(child) &&
+        !$isNumberDecoratorNode(child) &&
+        !$isTextNode(child)
+      ) {
+        remaining--;
+        if (remaining === 0) {
+          return;
+        }
+      }
+      child = child.getNextSibling();
+    }
+    for (let i = 0; i < remaining; i++) {
+      const paragraph = $createInstanceParagraphNode();
+      if (child) {
+        child.insertBefore(paragraph);
+      } else {
+        this.append(paragraph);
       }
     }
   }
